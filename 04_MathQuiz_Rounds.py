@@ -39,7 +39,7 @@ def int_check(question, exit_code= None):
                     return response
 
         except ValueError:
-                print(error)
+                print("Please enter an integer above 0")
 
 
 def instructions():
@@ -52,7 +52,36 @@ Attempt the math questions try your best to answer all of them correctly.
 
     """)
 
-# Main routine
+
+def string_checker(question, valid_ans=('yes', 'no')):
+    """Checks users enter a valid response from a list"""
+
+    error = f"please enter a valid option from the following list: {valid_ans}"
+
+    while True:
+
+        # get user response and make sure its lowercase
+        user_response = input(question).lower()
+
+        for item in valid_ans:
+            # check if the user response is a word in the list
+            if item == user_response:
+                return item
+
+            # check if the user response is the same as
+            # the first letter of an item in the list
+            elif user_response == item[0]:
+                return  item
+
+        # print error if user does not enter something that is valid
+        print(error)
+        print()
+
+# main routine goes here
+
+game_history = []
+
+
 print("➕➕Math Quiz➕➕")
 print()
 
@@ -64,34 +93,65 @@ if want_instructions == "yes":
 
 
 # ask user for number of rounds / infinite mode
-rounds_wanted = int_check("How many rounds, <enter for infinite>", "")
+questions = int_check("How many rounds, <enter for infinite>", "")
 
-if rounds_wanted == "infinite":
+if questions == "infinite":
     mode = "infinite"
-    rounds_wanted = 5
+    questions = 5
 
 print()
 print("➕Questions✖️")
 
 score = 0
-questions = 5
+questions_answered = 0
+
+# Enters your name and prints.
 name = input("enter your name:")
+print()
 
-while True:
-       num1 = random.randint(10, 20)
-       num2 = random.randint(10, 20)
-       correct_answer = num1 + num2
-       answer = int(input(f"What is {num1} + {num2}? "))
-       if answer == correct_answer:
-           print("Correct!")
-           score += 1
-       else:
+# randomise questions from 1 to 10
+
+print("questions: ", questions)
+print("Questions answered", questions_answered)
+
+while questions > questions_answered:
+
+    print("questions", questions)
+    print("questions answered", questions_answered)
+
+    num1 = random.randint(1, 10)
+    num2 = random.randint(1, 10)
+    correct_answer = num1 + num2
+    answer = int(input(f"What is {num1} + {num2}? "))
+
+    if answer == correct_answer:
+        print("Correct!")
+        score += 1
+    else:
         print(f"Wrong! The answer was {correct_answer}")
-        print(f"\n{name}, you scored {score} out of {questions}!")
+
+    questions_answered += 1
+    print(f"\n{name}, you scored {score} out of {questions}!")
 
 
+    round_feedback = (f"{name} vs {name}, {round_feedback}")
+    history_item = (f"round: {questions + 1} - {round_feedback}")
 
+    print(round_feedback)
+    game_history.append(history_item)
 
+    # if users are in infinite mode, incase number of rounds
+    if questions == "infinite":
+        mode = "infinite"
+        questions = 5
 
+# ask user if they want to see their game history and output it if requested
+see_history = string_checker("\n0o you want to see your game history?")
+if see_history == "yes":
+    for item in game_history:
+        print(item)
+
+print()
+print("thanks for playing")
 
 
