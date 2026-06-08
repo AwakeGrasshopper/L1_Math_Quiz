@@ -43,7 +43,7 @@ def int_check(question, exit_code= None):
 
 
 def instructions():
-    """Prints instructions"""
+    """prints instructions"""
 
     print("""
 *** Instructions ****
@@ -73,7 +73,7 @@ def string_checker(question, valid_ans=('yes', 'no')):
             elif user_response == item[0]:
                 return  item
 
-        # print error if user does not enter something that is valid
+        # print error if use does not enter something that is valid
         print(error)
         print()
 
@@ -85,6 +85,7 @@ game_history = []
 print("➕➕Math Quiz➕➕")
 print()
 
+# asks player if they want instructions
 want_instructions = yes_no("Do you want to see the instructions? ")
 
 # checks if user enters yes (y) or no (n)
@@ -93,9 +94,9 @@ if want_instructions == "yes":
 
 
 # ask user for number of rounds / infinite mode
-questions = int_check("How many rounds, <enter for infinite>", "")
+questions = int_check("How many rounds")
 
-if questions == "infinite":
+if questions == "":
     mode = "infinite"
     questions = 5
 
@@ -105,19 +106,24 @@ print("➕Questions✖️")
 score = 0
 questions_answered = 0
 
+next = "Next question"
+
 # Enters your name and prints.
 name = input("enter your name:")
 print()
 
-# randomise questions from 1 to 10
+# randomise questions from 1 to 10 and stores feedback for end of the quiz
 
-print("questions: ", questions)
-print("Questions answered", questions_answered)
+feedback = "questions: ", questions
+feedback = "questions answered", questions_answered
 
+
+print("questions", questions)
+print("question_answered", questions_answered)
 while questions > questions_answered:
 
-    print("questions", questions)
-    print("questions answered", questions_answered)
+    feedback = "questions", questions
+    feedback = "questions answered", questions_answered
 
     num1 = random.randint(1, 10)
     num2 = random.randint(1, 10)
@@ -125,17 +131,21 @@ while questions > questions_answered:
     answer = int(input(f"What is {num1} + {num2}? "))
 
     if answer == correct_answer:
-        print("Correct!")
+        feedback = "Correct!"
         score += 1
     else:
-        print(f"Wrong! The answer was {correct_answer}")
+        feedback = f"Wrong! The answer was {correct_answer}"
 
     questions_answered += 1
     print(f"\n{name}, you scored {score} out of {questions}!")
 
 
-    round_feedback = (f"{name} vs {name}, {round_feedback}")
-    history_item = (f"round: {questions + 1} - {round_feedback}")
+    
+
+
+    # prints feedback at the end of the game
+    round_feedback = (f"{next}, {feedback}")
+    history_item = (f"round: {questions_answered} - {round_feedback}")
 
     print(round_feedback)
     game_history.append(history_item)
